@@ -1,0 +1,183 @@
+/* Sección 300: Variables Globales de Estilo (Root) */
+:root {
+  --splitter-size: 6px;
+  --panel-min: 120px;
+  --bg-color: #f8f9fa;
+  --panel-bg: #ffffff;
+  --border-color: #e0e0e0;
+  --accent-color: #007bff;
+  --text-color: #343a40;
+  --secondary-text: #6c757d;
+  --radius: 8px;
+  /* ===== INICIO DEL CAMBIO (CSS VAR) ===== */
+  --success-color: #28a745; /* Verde para el botón de simulación */
+  /* ===== FIN DEL CAMBIO (CSS VAR) ===== */
+}
+
+/* Sección 301: Estilos Globales (HTML, Body) */
+html,body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Sección 302: Contenedor Principal (Flex Layout) */
+#container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  padding: 10px;
+  box-sizing: border-box;
+  gap: var(--splitter-size);
+}
+
+/* Sección 303: Estilo Base de Paneles */
+#panel-1 {
+  flex: 0 0 200px; /* Panel de configuración con ancho fijo de 200px */
+}
+
+.panel, section, aside {
+  display: flex;
+  flex-direction: column;
+  min-width: var(--panel-min);
+  height: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  overflow: hidden;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Sección 304: Títulos de Paneles (H2) */
+.panel h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+/* Sección 305: Divisores de Paneles (Splitters) */
+.splitter {
+  width: var(--splitter-size);
+  background: var(--bg-color);
+  cursor: col-resize;
+  height: 100%;
+  flex: 0 0 var(--splitter-size);
+  position: relative;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  box-sizing: border-box;
+}
+
+/* Sección 306: Grupo de Paneles Derechos */
+#right-panel-group {
+    display: flex;
+    flex-grow: 1; /* Ocupa el espacio restante */
+    flex-basis: 0; /* Permite que se encoja/crezca desde 0 */
+    min-width: calc(var(--panel-min) * 2); /* Mínimo para dos paneles */
+    gap: var(--splitter-size);
+}
+
+/* Sección 307: Área de Blockly */
+#blocklyDiv {
+  flex-grow: 1; /* Ocupa todo el espacio vertical disponible en el panel */
+  height: 100%;
+  width: 100%;
+}
+
+/* Sección 308: Áreas de Salida de Código (Preformateado) */
+#jsonOutput, #codeEducativo, #codeIndustrial {
+  flex-grow: 1; /* Ocupa el espacio disponible */
+  background-color: #fdfdfd;
+  border: 1px solid #eee;
+  padding: 10px;
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  overflow: auto; /* Scroll si el contenido es muy largo */
+  white-space: pre;
+  word-wrap: normal;
+  border-radius: calc(var(--radius) / 2);
+}
+
+/* Sección 309: Estilos de Formularios (Panel Izquierdo) */
+label { display: block; margin-top: 10px; margin-bottom: 3px; font-weight: 500; }
+.small-label { font-size: 0.9rem; color: var(--secondary-text); margin-top: 10px; margin-bottom: 3px; }
+select, input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--radius) / 2);
+  font-size: 0.95rem;
+}
+
+/* Sección 310: Estilos de Botones */
+button {
+  flex: 1;
+  padding: 10px 15px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: calc(var(--radius) / 2);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+button:hover { background-color: #0056b3; }
+
+/* Sección 311: Botones Específicos (Copiar y Simular) (CÓDIGO ORIGINAL) */
+#copyBtn { background-color: #6c757d; }
+#copyBtn:hover { background-color: #5a6268; }
+/* ===== INICIO DEL CAMBIO ===== */
+#simulateBtn {
+  background-color: var(--success-color); /* Color verde */
+}
+#simulateBtn:hover {
+  background-color: #218838;
+}
+/* ===== FIN DEL CAMBIO ===== */
+
+/* Sección 312: Clases de Utilidad (Layout y Texto) */
+.row { display: flex; gap: 10px; margin-bottom: 10px; }
+.small { font-size: 0.8rem; color: var(--secondary-text); }
+.small-label { font-size: 0.85rem; color: var(--secondary-text); margin-top: 10px; margin-bottom: 3px; }
+.tcp-section { padding: 10px 0; margin: 10px 0; border: 1px solid var(--border-color); }
+.tcp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px 10px; align-items: center; }
+.tcp-grid label { font-size: 0.75rem; font-weight: 500; text-align: center; }
+.tcp-grid input { padding: 5px; margin: 0; text-align: center; font-size: 0.9rem; }
+.warn { color: #dc3545; font-weight: 600; }
+footer { font-size: 0.7em; color: #aaa; margin-top: auto; padding-top: 10px; border-top: 1px solid #eee; }
+
+/* Sección 313: Layout de Dos Columnas (Código Educativo/Industrial) */
+.two-cols { display: flex; flex-direction: row; gap: var(--splitter-size); flex-grow: 1; overflow: hidden; } /* Added overflow: hidden */
+.codeTitle { font-weight: 600; margin-bottom: 5px; }
+.two-cols > div { display: flex; flex-direction: column; overflow: hidden; flex: 1 1 0; } /* Added flex: 1 1 0 */
+
+/* Sección 314: Notificación "Toast" */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #2c3e50;
+  color: white;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 1000;
+}
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+}
