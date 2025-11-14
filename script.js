@@ -88,14 +88,38 @@ window.addEventListener('load', () => {
   /* Sección 206: Definición de Bloques Personalizados de Blockly */
   function defineBlocks() {
     Blockly.defineBlocksWithJsonArray([
-      // ... (Definiciones JSON de todos los bloques: move_block, move_linear_block, move_circular_block, etc.) ...
+      // ...existing code...
       { "type": "move_block", "message0": "Mover Articular a X:%1 Y:%2 Z:%3 Velocidad:%4 (%)", "args0": [ { "type": "input_value", "name": "X" }, { "type": "input_value", "name": "Y" }, { "type": "input_value", "name": "Z" }, { "type": "input_value", "name": "SPEED" } ], "previousStatement": null, "nextStatement": null, "colour": 160, "tooltip": "Mueve el robot de un punto a otro de la forma más rápida (trayectoria no lineal)." },
       { "type": "move_linear_block", "message0": "Mover Lineal a X:%1 Y:%2 Z:%3 Velocidad:%4 (mm/s)", "args0": [ { "type": "input_value", "name": "X" }, { "type": "input_value", "name": "Y" }, { "type": "input_value", "name": "Z" }, { "type": "input_value", "name": "SPEED" } ], "previousStatement": null, "nextStatement": null, "colour": 160, "tooltip": "Mueve el robot en línea recta hasta el punto." },
       { "type": "move_circular_block", "message0": "Mover Circular via X:%1 Y:%2 Z:%3 %4 hasta X:%5 Y:%6 Z:%7 %8 Velocidad:%9 (mm/s)", "args0": [ { "type": "input_value", "name": "VIA_X" }, { "type": "input_value", "name": "VIA_Y" }, { "type": "input_value", "name": "VIA_Z" }, { "type": "input_dummy" }, { "type": "input_value", "name": "END_X" }, { "type": "input_value", "name": "END_Y" }, { "type": "input_value", "name": "END_Z" }, { "type": "input_dummy" }, { "type": "input_value", "name": "SPEED" } ], "previousStatement": null, "nextStatement": null, "colour": 160, "tooltip": "Mueve el robot en un arco, pasando por el punto intermedio (vía) hasta el punto final." },
       { "type": "wait_block", "message0": "Esperar %1 segundos", "args0": [ { "type": "input_value", "name": "TIME" } ], "previousStatement": null, "nextStatement": null, "colour": 230 },
       { "type": "set_do_block", "message0": "Poner Salida Digital (DO) %1 en %2", "args0": [ { "type": "field_number", "name": "PIN", "value": 1, "min": 0 }, { "type": "field_dropdown", "name": "STATE", "options": [ [ "ON", "1" ], [ "OFF", "0" ] ] } ], "previousStatement": null, "nextStatement": null, "colour": 60, "tooltip": "Activa o desactiva una salida digital." },
       { "type": "wait_di_block", "message0": "Esperar Entrada Digital (DI) %1 a %2", "args0": [ { "type": "field_number", "name": "PIN", "value": 1, "min": 0 }, { "type": "field_dropdown", "name": "STATE", "options": [ [ "ON", "1" ], [ "OFF", "0" ] ] } ], "previousStatement": null, "nextStatement": null, "colour": 60, "tooltip": "Detiene el programa hasta que la entrada digital especificada alcance el estado deseado." },
-      { "type": "if_block", "message0": "Si %1 entonces %2", "args0": [ { "type": "input_value", "name": "COND" }, { "type": "input_statement", "name": "DO" } ], "previousStatement": null, "nextStatement": null, "colour": 120 }, { "type": "loop_block", "message0": "Repetir %1 veces %2", "args0": [ { "type": "input_value", "name": "COUNT" }, { "type": "input_statement", "name": "DO" } ], "previousStatement": null, "nextStatement": null, "colour": 20 }, { "type": "comment_block", "message0": "Comentario %1", "args0": [ { "type": "field_input", "name": "TEXT", "text": "nota" } ], "previousStatement": null, "nextStatement": null, "colour": 300 }, { "type": "variable_set", "message0": "Variable %1 = %2", "args0": [ { "type": "field_input", "name": "VARNAME", "text": "x" }, { "type": "input_value", "name": "VALUE" } ], "previousStatement": null, "nextStatement": null, "colour": 330 }, { "type": "variable_get", "message0": "usar variable %1", "args0": [ { "type": "field_input", "name": "VARNAME", "text": "x" } ], "output": null, "colour": 330 }, { "type": "function_def", "message0": "Función %1 %2 %3", "args0": [ { "type": "field_input", "name": "FUNCNAME", "text": "miFuncion" }, { "type": "input_dummy" }, { "type": "input_statement", "name": "DO" } ], "previousStatement": null, "nextStatement": null, "colour": 290 }, { "type": "function_call", "message0": "Llamar %1", "args0": [ { "type": "field_input", "name": "FUNCNAME", "text": "miFuncion" } ], "previousStatement": null, "nextStatement": null, "colour": 290 }, { "type": "math_number", "message0": "%1", "args0": [ { "type": "field_number", "name": "NUM", "value": 0 } ], "output": null, "colour": 230 }
+      { "type": "if_block", "message0": "Si %1 entonces %2", "args0": [ { "type": "input_value", "name": "COND" }, { "type": "input_statement", "name": "DO" } ], "previousStatement": null, "nextStatement": null, "colour": 120 }, { "type": "loop_block", "message0": "Repetir %1 veces %2", "args0": [ { "type": "input_value", "name": "COUNT" }, { "type": "input_statement", "name": "DO" } ], "previousStatement": null, "nextStatement": null, "colour": 20 }, { "type": "comment_block", "message0": "Comentario %1", "args0": [ { "type": "field_input", "name": "TEXT", "text": "nota" } ], "previousStatement": null, "nextStatement": null, "colour": 300 }, { "type": "variable_set", "message0": "Variable %1 = %2", "args0": [ { "type": "field_input", "name": "VARNAME", "text": "x" }, { "type": "input_value", "name": "VALUE" } ], "previousStatement": null, "nextStatement": null, "colour": 330 }, { "type": "variable_get", "message0": "usar variable %1", "args0": [ { "type": "field_input", "name": "VARNAME", "text": "x" } ], "output": null, "colour": 330 }, { "type": "function_def", "message0": "Función %1 %2 %3", "args0": [ { "type": "field_input", "name": "FUNCNAME", "text": "miFuncion" }, { "type": "input_dummy" }, { "type": "input_statement", "name": "DO" } ], "previousStatement": null, "nextStatement": null, "colour": 290 }, { "type": "function_call", "message0": "Llamar %1", "args0": [ { "type": "field_input", "name": "FUNCNAME", "text": "miFuncion" } ], "previousStatement": null, "nextStatement": null, "colour": 290 }, { "type": "math_number", "message0": "%1", "args0": [ { "type": "field_number", "name": "NUM", "value": 0 } ], "output": null, "colour": 230 },
+    
+      // ===== ADICIÓN: Bloque Definir Pose (AHORA EN 2 LÍNEAS) =====
+      {
+        "type": "define_pose",
+        "message0": "%1 Nombre: %2 X: %3 Y: %4 Z: %5",
+        "args0": [
+          { "type": "input_dummy" },
+          { "type": "field_input", "name": "NAME", "text": "pose1" },
+          { "type": "input_value", "name": "X" },
+          { "type": "input_value", "name": "Y" },
+          { "type": "input_value", "name": "Z" }
+        ],
+        "message1": "%1 Rx: %2 Ry: %3 Rz: %4",
+        "args1": [
+          { "type": "input_dummy" },
+          { "type": "input_value", "name": "RX" },
+          { "type": "input_value", "name": "RY" },
+          { "type": "input_value", "name": "RZ" }
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 120,
+        "tooltip": "Define una pose con nombre y valores de posición y orientación."
+      }
     ]);
   }
   
@@ -142,6 +166,17 @@ window.addEventListener('load', () => {
     else if (block.type === CONSTANTS.BLOCK_TYPES.SET_DO || block.type === CONSTANTS.BLOCK_TYPES.WAIT_DI) {
       obj.pin = block.getFieldValue('PIN');
       obj.state = block.getFieldValue('STATE');
+    }
+
+    // ===== ADICIÓN: Serializar define_pose =====
+    else if (block.type === 'define_pose') {
+      obj.name = block.getFieldValue('NAME');
+      obj.x = getVal(block, "X");
+      obj.y = getVal(block, "Y");
+      obj.z = getVal(block, "Z");
+      obj.rx = getVal(block, "RX");
+      obj.ry = getVal(block, "RY");
+      obj.rz = getVal(block, "RZ");
     }
 
     if (block.getNextBlock()) {
